@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmação 😏</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+      position: relative;
+      background: rgba(0,0,0,0.65);
+      padding: 30px 20px;
+      border-radius: 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .sim {
+      background: #28a745;
+      color: white;
+    }
+
+    .nao {
+      background: #dc3545;
+      color: white;
+    }
+
+    /* Overlay tela cheia */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+      z-index: 20;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Texto impacto */
+    .mensagem {
+      font-size: 70px;
+      font-weight: bold;
+      color: #ffcc00;
+      letter-spacing: 3px;
+      text-shadow: 0 0 20px #ffcc00, 0 0 40px #ffcc00;
+      animation: impacto 0.4s ease forwards, pulse 1s infinite alternate;
+    }
+
+    @keyframes impacto {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+
+    /* estrelas pequenas piscando */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Tem certeza disso?</h1>
+    <button class="sim" onclick="ir()">SIM</button>
+    <button class="nao" onclick="naoClicado()">NÃO</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="mensagem">PROBLEMA SEU</div>
+  </div>
+
+  <script>
+    function ir() {
+      window.location.href = "convite.html";
+    }
+
+    function naoClicado() {
+      const overlay = document.getElementById("overlay");
+      overlay.classList.add("active");
+      setTimeout(() => {
+        window.location.href = "convite.html";
+      }, 1500);
+    }
+
+    // === estrelas pequenas ===
+    const totalStars = 60;
+    for (let i = 0; i < totalStars; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      const size = Math.random() * 3 + 1; // 1px a 4px
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDuration = (1 + Math.random() * 3) + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>

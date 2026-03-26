@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+/* estrelas pequenas suaves */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+/* estrelas maiores brilhantes */
+.bright-star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 1;
+  animation: twinkleBright 1.5s infinite alternate;
+  box-shadow: 0 0 6px white, 0 0 12px white;
+}
+
+/* estrelas das letras */
+.letter-star {
+  position: absolute;
+  background: #fff8b0;
+  border-radius: 50%;
+  opacity: 1;
+  box-shadow: 0 0 12px #fff8b0, 0 0 24px #fff8b0;
+  animation: twinkleLetter 1.8s infinite alternate;
+}
+
+@keyframes twinkle { from {opacity:0.2;transform:scale(0.5);} to {opacity:1;transform:scale(1.2);} }
+@keyframes twinkleBright { 0%{opacity:0.4;transform:scale(0.8);} 50%{opacity:1;transform:scale(1.5);} 100%{opacity:0.4;transform:scale(0.8);} }
+@keyframes twinkleLetter { 0%{opacity:0.8;transform:scale(1);} 50%{opacity:1;transform:scale(1.6);} 100%{opacity:0.8;transform:scale(1);} }
+
+.container {
+  text-align: center;
+  background: rgba(0,0,0,0.65);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 350px;
+  z-index: 10;
+  position: relative;
+}
+
+h1 { font-size: 22px; margin-bottom: 30px; }
+
+.buttons { display: flex; justify-content: center; gap: 20px; }
+
+button { padding: 12px 20px; font-size: 16px; border: none; border-radius: 10px; cursor: pointer; }
+
+#sim { background-color: #28a745; color: white; }
+#nao { background-color: #dc3545; color: white; }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>VOCÊ ACEITARIA UM ENCONTRO COMIGO</h1>
+<div class="buttons" id="area">
+  <button id="sim" onclick="ir()">ÓBVIO</button>
+  <button id="nao">NÃO</button>
+</div>
+</div>
+
+<script>
+const naoBtn = document.getElementById("nao");
+
+// botão fugir
+function fugir() {
+  const largura = window.innerWidth - naoBtn.offsetWidth;
+  const altura = window.innerHeight - naoBtn.offsetHeight;
+  naoBtn.style.position = "fixed";
+  naoBtn.style.left = Math.random() * largura + "px";
+  naoBtn.style.top = Math.random() * altura + "px";
+}
+
+function ativarFuga() {
+  fugir();
+  naoBtn.addEventListener("touchstart", fugir);
+  naoBtn.addEventListener("touchmove", fugir);
+  naoBtn.addEventListener("mouseover", fugir);
+  setInterval(fugir, 800);
+}
+
+naoBtn.addEventListener("touchstart", ativarFuga, { once: true });
+naoBtn.addEventListener("mouseover", ativarFuga, { once: true });
+
+setTimeout(() => {
+  naoBtn.style.display = "none";
+  const novoSim = document.createElement("button");
+  novoSim.innerText = "ÓBVIO";
+  novoSim.onclick = ir;
+  document.getElementById("area").appendChild(novoSim);
+}, 5000);
+
+function ir() { window.location.href = "pergunta.html"; }
+
+// ===== estrelas aleatórias =====
+for (let i=0;i<60;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  const size=Math.random()*3+1;
+  s.style.width=size+"px";
+  s.style.height=size+"px";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(1+Math.random()*3)+"s";
+  document.body.appendChild(s);
+}
+
+for (let i=0;i<15;i++){
+  const s=document.createElement("div");
+  s.className="bright-star";
+  const size=Math.random()*4+3;
+  s.style.width=size+"px";
+  s.style.height=size+"px";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(1+Math.random()*2)+"s";
+  document.body.appendChild(s);
+}
+
+// ===== estrelas formando "LOVE YOU" legível =====
+const letters = {
+  L:[[5,20],[5,22],[5,24],[5,26],[6,26],[7,26]],
+  O:[[10,22],[11,20],[12,20],[13,21],[13,22],[13,23],[12,24],[11,24],[10,23]],
+  V:[[16,20],[17,24],[18,20],[17,22]],
+  E:[[20,20],[20,22],[20,24],[20,26],[22,20],[24,20],[22,24],[24,24],[22,26],[24,26]],
+  Y:[[28,20],[29,24],[30,20],[29,22]],
+  O2:[[34,22],[35,20],[36,20],[37,21],[37,22],[37,23],[36,24],[35,24],[34,23]],
+  U:[[40,20],[40,26],[42,26],[44,26],[44,20],[40,26],[42,26],[44,26]] // U base arredondada, sem cruzar
+};
+
+Object.values(letters).forEach(letter=>{
+  letter.forEach(c=>{
+    for(let j=0;j<6;j++){
+      const s = document.createElement("div");
+      s.className="letter-star";
+      const size=Math.random()*2+4;
+      s.style.width=size+"px";
+      s.style.height=size+"px";
+      s.style.left=(c[0]+Math.random()*1.2)+"vw";
+      s.style.top=(c[1]+Math.random()*1.2)+"vh";
+      s.style.animationDuration=(1+Math.random()*1.5)+"s";
+      document.body.appendChild(s);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
